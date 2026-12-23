@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Congère, doudoune courte</title>
+  <meta name="description" content="Doudoune courte Congère, légère et chaude, en quatre couleurs. 149 €.">
+  <meta name="claude:search" content="Page produit animée pour une doudoune en quatre couleurs. On change de couleur avec les flèches, la miniature ou en glissant le doigt : la veste sort, la suivante arrive et le fond change de teinte. Choix de taille, favoris et panier de démonstration.">
+  <link rel="preload" href="vendor/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="scene">
+
+    <!-- Les vestes sont ajoutées ici par js/carrousel.js -->
+    <div class="vestes" id="vestes"></div>
+
+    <header class="entete">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 21c5 0 5-6 11-6s6 6 11 6M3 14c5 0 5-7 11-7s6 7 11 7"/></svg>
+        Congère
+      </a>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="#doudounes" aria-current="page">Doudounes</a>
+        <a href="#collection" data-a-creer="Collection">Collection</a>
+        <a href="#a-propos" data-a-creer="À propos">À propos</a>
+        <a href="#contact" data-a-creer="Contact">Contact</a>
+      </nav>
+      <div class="outils">
+        <button class="rond" id="ouvrir-panier" type="button" aria-label="Ouvrir le panier">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h9.8l2-8H6.3"/><circle cx="9" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></svg>
+          <span id="panier-nombre" hidden>0</span>
+        </button>
+        <button class="rond" id="favori" type="button" aria-pressed="false" aria-label="Ajouter cette couleur aux favoris">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.300C20 15 12 20 12 20z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="texte">
+      <div class="fleches">
+        <button class="rond" id="precedent" type="button" aria-label="Couleur précédente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
+        <button class="rond" id="suivant" type="button" aria-label="Couleur suivante">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <h1>Sortez du lot<br>sans forcer</h1>
+      <p>Une doudoune courte qui tient chaud sans vous alourdir. Un jean, un pull, elle s’occupe du reste.</p>
+      <button class="bouton" id="ajouter" type="button">Ajouter au panier</button>
+    </section>
+
+    <!-- Emplacements : le CSS les place, le JavaScript y envoie les vestes -->
+    <div class="place-centre" id="place-centre"></div>
+    <button class="miniature" id="miniature" type="button"></button>
+
+    <section class="achat" aria-label="Prix et taille">
+      <p class="prix"><span>149 €</span> <s><span class="invisible">Ancien prix : </span>199 €</s></p>
+      <p class="couleur" aria-live="polite">Couleur : <span id="couleur"></span></p>
+      <fieldset class="tailles">
+        <legend>Choisissez votre taille</legend>
+        <input type="radio" name="taille" id="taille-36" value="36" checked><label for="taille-36">36</label>
+        <input type="radio" name="taille" id="taille-38" value="38"><label for="taille-38">38</label>
+        <input type="radio" name="taille" id="taille-40" value="40"><label for="taille-40">40</label>
+      </fieldset>
+    </section>
+
+    <p class="slogan">La chaleur,<br>sans le poids</p>
+
+    <div class="reseaux">
+      <a href="#instagram" data-a-creer="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.5 7.5h.01"/></svg></a>
+      <a href="#facebook" data-a-creer="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4H14a3.5 3.5 0 0 0-3.5 3.500V21M7.5 12h7"/></svg></a>
+      <a href="#youtube" data-a-creer="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.500z"/></svg></a>
+    </div>
+  </main>
+
+  <dialog class="panier" id="panier" aria-labelledby="panier-titre">
+    <h2 id="panier-titre">Votre panier</h2>
+    <ul id="panier-liste"></ul>
+    <p id="panier-total"></p>
+    <form method="dialog"><button class="bouton">Continuer mes achats</button></form>
+  </dialog>
+
+  <p class="message" id="message" role="status"></p>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="js/produits.js"></script>
+  <script src="js/carrousel.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
