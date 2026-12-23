@@ -138,13 +138,14 @@ La vidéo de référence n'est pas dans le dépôt : elle appartient à son aute
 - Les prix se changent à un seul endroit : `PRIX` et `ANCIEN_PRIX` dans `js/produits.js`. Le texte de `<meta name="description">` dans `index.html` est à modifier à la main.
 - Un 14e test vérifie qu'il ne reste aucun euro sur la page.
 
-## Étape 10 : Mettre le site en ligne (réglage à faire)
+## Étape 10 : Mettre le site en ligne
 
-Sur GitHub : Settings > Pages > Source « Deploy from a branch » > branche `main`, dossier `/ (root)` > Save.
+1. Sur GitHub : Settings > Pages > Source « GitHub Actions ».
+2. Ajouter `.github/workflows/pages.yml`, qui copie les fichiers du site et les publie. Les tests, le journal et les images d'origine restent dans le dépôt, mais pas sur le site.
 
-Adresse attendue : https://ishaqfadelalexouedraogo-afk.github.io/Site-web-commerce/
+Adresse : https://ishaqfadelalexouedraogo-afk.github.io/Site-web-commerce/
 
-Ensuite, chaque envoi sur `main` met le site à jour. Le fichier vide `.nojekyll` demande à GitHub de servir les fichiers tels quels.
+Ensuite, chaque envoi sur `main` met le site à jour. Le suivi se fait dans l'onglet « Actions » du dépôt.
 
 ## Limites connues
 
