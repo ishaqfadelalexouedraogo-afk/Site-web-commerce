@@ -115,7 +115,7 @@ Ils couvrent le changement de couleur, les clics très rapides, le clavier, le d
 | La veste blanche paraissait beige | Dominante chaude de l'image créée | Désaturation et éclaircissement dans `preparer_images.py`, sans nouveau crédit |
 | Tests trop lents | Exécution un par un | 3 tests à la fois : environ 6 secondes |
 
-**Résultat final :** 13 tests sur 13 réussis. Rendu vérifié sur captures d'écran, ordinateur, tablette et mobile (Chromium seulement).
+**Résultat à cette étape :** 13 tests sur 13 réussis. Rendu vérifié sur captures d'écran, ordinateur, tablette et mobile (Chromium seulement).
 
 ## Étape 8 : Mettre le projet sur GitHub
 
@@ -131,6 +131,20 @@ git push -u origin main
 ```
 
 La vidéo de référence n'est pas dans le dépôt : elle appartient à son auteur et le dépôt est public.
+
+## Étape 9 : Passer les prix en FCFA
+
+- Taux fixe : 1 € = 655,957 FCFA. 149 € donnent 97 738, arrondis à **98 000 FCFA** ; 199 € donnent 130 535, arrondis à **130 000 FCFA**.
+- Les prix se changent à un seul endroit : `PRIX` et `ANCIEN_PRIX` dans `js/produits.js`. Le texte de `<meta name="description">` dans `index.html` est à modifier à la main.
+- Un 14e test vérifie qu'il ne reste aucun euro sur la page.
+
+## Étape 10 : Mettre le site en ligne (réglage à faire)
+
+Sur GitHub : Settings > Pages > Source « Deploy from a branch » > branche `main`, dossier `/ (root)` > Save.
+
+Adresse attendue : https://ishaqfadelalexouedraogo-afk.github.io/Site-web-commerce/
+
+Ensuite, chaque envoi sur `main` met le site à jour. Le fichier vide `.nojekyll` demande à GitHub de servir les fichiers tels quels.
 
 ## Limites connues
 

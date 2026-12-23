@@ -67,9 +67,13 @@ const tests = {
     await page.click('#ouvrir-panier');
     const texte = await page.textContent('#panier-liste');
     assert.match(texte, /Noir/); assert.match(texte, /40/);
-    assert.match(await page.textContent('#panier-total'), /298/);
+    assert.match(await page.textContent('#panier-total'), /196\s000\sFCFA/);
     await page.click('#panier-liste button');
     assert.match(await page.textContent('#panier-liste'), /vide/);
+  },
+  async 'les prix sont en FCFA, plus aucun euro'(page) {
+    assert.match(await page.textContent('.prix'), /98\s000\sFCFA.*130\s000\sFCFA/);
+    assert.ok(!(await page.content()).includes('€'));
   },
   async 'le favori est propre à chaque couleur'(page) {
     const presse = () => page.getAttribute('#favori', 'aria-pressed');

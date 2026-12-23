@@ -55,7 +55,7 @@ function afficherPanier() {
   $('#panier-nombre').textContent = nombre;
   $('#panier-nombre').hidden = nombre === 0;
   $('#ouvrir-panier').setAttribute('aria-label', `Ouvrir le panier, ${nombre} article${nombre > 1 ? 's' : ''}`);
-  $('#panier-total').textContent = nombre ? `Total : ${nombre * PRIX} €` : '';
+  $('#panier-total').textContent = nombre ? `Total : ${formaterPrix(nombre * PRIX)}` : '';
 
   $('#panier-liste').replaceChildren(...panier.map((article) => {
     const ligne = document.createElement('li');
@@ -102,4 +102,6 @@ document.querySelectorAll('[data-a-creer]').forEach((lien) => {
   });
 });
 
+$('#prix').textContent = formaterPrix(PRIX);
+$('#ancien-prix').textContent = formaterPrix(ANCIEN_PRIX);
 afficherPanier();
