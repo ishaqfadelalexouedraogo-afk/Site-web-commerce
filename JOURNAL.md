@@ -64,7 +64,8 @@ Bibliothèques, copiées dans `vendor/` pour fonctionner hors ligne : GSAP 3.15.
 3. Recadrage commun et conversion en WebP : 71 à 100 Ko par image.
 
 ```bash
-python3 outils/preparer_images.py dossier_des_png images
+pip install pillow
+python3 outils/preparer_images.py images/originales images
 ```
 
 **Prompt de la première veste :**
@@ -74,6 +75,12 @@ python3 outils/preparer_images.py dossier_des_png images
 **Prompt des déclinaisons (exemple du noir) :**
 
 > Change only the color of this puffer jacket to deep charcoal black glossy nylon with visible soft grey highlights on the folds. Keep exactly the same shape, quilting, zipper, pull tab, framing, size, position and lighting. Fully transparent background, clean edges, no shadow.
+
+Pour les deux autres, même texte en remplaçant la couleur :
+- Blanc : `clean off-white glossy nylon with soft neutral grey shading in the folds`
+- Rouge : `a cool crimson red, clearly red with a slight raspberry tint and not orange, glossy nylon`
+
+Les 4 images d'origine (2048 × 2048) sont dans `images/originales/`.
 
 ## Étape 5 : Écrire les tests d'abord
 
@@ -109,6 +116,21 @@ Ils couvrent le changement de couleur, les clics très rapides, le clavier, le d
 | Tests trop lents | Exécution un par un | 3 tests à la fois : environ 6 secondes |
 
 **Résultat final :** 13 tests sur 13 réussis. Rendu vérifié sur captures d'écran, ordinateur, tablette et mobile (Chromium seulement).
+
+## Étape 8 : Mettre le projet sur GitHub
+
+Dépôt : https://github.com/ishaqfadelalexouedraogo-afk/site-web-commerce
+
+```bash
+git init
+git add -A
+git commit -m "Page produit animée"
+git branch -M main
+git remote add origin https://github.com/ishaqfadelalexouedraogo-afk/site-web-commerce.git
+git push -u origin main
+```
+
+La vidéo de référence n'est pas dans le dépôt : elle appartient à son auteur et le dépôt est public.
 
 ## Limites connues
 
